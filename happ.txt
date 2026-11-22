@@ -948,5 +948,359 @@
     "meta": {
       "serverDescription": "🐻🐻🐻"
     }
+  },
+  {
+    "burstObservatory": {
+      "pingConfig": {
+        "destination": "https://cp.cloudflare.com/generate_204",
+        "interval": "10s",
+        "sampling": 3,
+        "timeout": "5s"
+      },
+      "subjectSelector": [
+        "fr-balance"
+      ]
+    },
+    "dns": {
+      "queryStrategy": "UseIPv4",
+      "servers": [
+        "tcp+local://77.88.8.8",
+        "1.1.1.1",
+        "1.0.0.1"
+      ]
+    },
+    "inbounds": [
+      {
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "auth": "noauth",
+          "udp": true
+        },
+        "sniffing": {
+          "destOverride": [
+            "http",
+            "tls",
+            "quic"
+          ],
+          "enabled": true,
+          "routeOnly": false
+        },
+        "tag": "socks"
+      },
+      {
+        "listen": "127.0.0.1",
+        "port": 10809,
+        "protocol": "http",
+        "settings": {
+          "allowTransparent": false
+        },
+        "sniffing": {
+          "destOverride": [
+            "http",
+            "tls",
+            "quic"
+          ],
+          "enabled": true,
+          "routeOnly": false
+        },
+        "tag": "http"
+      }
+    ],
+    "log": {
+      "access": "/private/var/mobile/Containers/Shared/AppGroup/96D8024C-811C-4026-90CF-F5A345F020FE/Library/Application Support/Xray/logs/access.log",
+      "dnsLog": true,
+      "loglevel": "Warning"
+    },
+    "observatory": {
+      "enableConcurrency": true,
+      "probeInterval": "15s",
+      "probeURL": "https://cp.cloudflare.com/generate_204",
+      "subjectSelector": [
+        "fr-balance"
+      ]
+    },
+    "outbounds": [
+      {
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "31.56.146.82",
+              "port": 443,
+              "users": [
+                {
+                  "encryption": "none",
+                  "flow": "",
+                  "id": "60cf8a64-4ada-4c4b-9007-6b6dc4be81bb"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "xhttp",
+          "realitySettings": {
+            "fingerprint": "firefox",
+            "publicKey": "IFSlI-u41LcW3BQU3DZNEFD3MU6lw4mGmgyJbTkZBk0",
+            "serverName": "edge-delivery.duckheartbit.casa",
+            "shortId": "1ca15654fb2b288f"
+          },
+          "security": "reality",
+          "xhttpSettings": {
+            "extra": {
+              "noGRPCHeader": false,
+              "xmux": {
+                "cMaxReuseTimes": "64-128",
+                "hKeepAlivePeriod": 0,
+                "hMaxRequestTimes": "600-900",
+                "hMaxReusableSecs": "1800-3000",
+                "maxConcurrency": "8-16",
+                "maxConnections": 0
+              },
+              "xPaddingBytes": "100-1000"
+            },
+            "host": "",
+            "mode": "auto",
+            "path": "/"
+          }
+        },
+        "tag": "fr-balance"
+      },
+      {
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "31.56.146.82",
+              "port": 443,
+              "users": [
+                {
+                  "encryption": "none",
+                  "flow": "",
+                  "id": "60cf8a64-4ada-4c4b-9007-6b6dc4be81bb"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "xhttp",
+          "realitySettings": {
+            "fingerprint": "firefox",
+            "publicKey": "IFSlI-u41LcW3BQU3DZNEFD3MU6lw4mGmgyJbTkZBk0",
+            "serverName": "static-delivery.duckheartbit.casa",
+            "shortId": "1ca15654fb2b288f"
+          },
+          "security": "reality",
+          "xhttpSettings": {
+            "extra": {
+              "noGRPCHeader": false,
+              "xmux": {
+                "cMaxReuseTimes": "64-128",
+                "hKeepAlivePeriod": 0,
+                "hMaxRequestTimes": "600-900",
+                "hMaxReusableSecs": "1800-3000",
+                "maxConcurrency": "8-16",
+                "maxConnections": 0
+              },
+              "xPaddingBytes": "100-1000"
+            },
+            "host": "",
+            "mode": "auto",
+            "path": "/"
+          }
+        },
+        "tag": "fr-balance-2"
+      },
+      {
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "31.56.146.82",
+              "port": 443,
+              "users": [
+                {
+                  "encryption": "none",
+                  "flow": "",
+                  "id": "60cf8a64-4ada-4c4b-9007-6b6dc4be81bb"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "xhttp",
+          "realitySettings": {
+            "fingerprint": "firefox",
+            "publicKey": "IFSlI-u41LcW3BQU3DZNEFD3MU6lw4mGmgyJbTkZBk0",
+            "serverName": "assets-cache.duckheartbit.casa",
+            "shortId": "1ca15654fb2b288f"
+          },
+          "security": "reality",
+          "xhttpSettings": {
+            "extra": {
+              "noGRPCHeader": false,
+              "xmux": {
+                "cMaxReuseTimes": "64-128",
+                "hKeepAlivePeriod": 0,
+                "hMaxRequestTimes": "600-900",
+                "hMaxReusableSecs": "1800-3000",
+                "maxConcurrency": "8-16",
+                "maxConnections": 0
+              },
+              "xPaddingBytes": "100-1000"
+            },
+            "host": "",
+            "mode": "auto",
+            "path": "/"
+          }
+        },
+        "tag": "fr-balance-3"
+      },
+      {
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "31.56.146.82",
+              "port": 443,
+              "users": [
+                {
+                  "encryption": "none",
+                  "flow": "",
+                  "id": "60cf8a64-4ada-4c4b-9007-6b6dc4be81bb"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "xhttp",
+          "realitySettings": {
+            "fingerprint": "firefox",
+            "publicKey": "IFSlI-u41LcW3BQU3DZNEFD3MU6lw4mGmgyJbTkZBk0",
+            "serverName": "content-edge.duckheartbit.casa",
+            "shortId": "1ca15654fb2b288f"
+          },
+          "security": "reality",
+          "xhttpSettings": {
+            "extra": {
+              "noGRPCHeader": false,
+              "xmux": {
+                "cMaxReuseTimes": "64-128",
+                "hKeepAlivePeriod": 0,
+                "hMaxRequestTimes": "600-900",
+                "hMaxReusableSecs": "1800-3000",
+                "maxConcurrency": "8-16",
+                "maxConnections": 0
+              },
+              "xPaddingBytes": "100-1000"
+            },
+            "host": "",
+            "mode": "auto",
+            "path": "/"
+          }
+        },
+        "tag": "fr-balance-4"
+      },
+      {
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "31.56.146.82",
+              "port": 443,
+              "users": [
+                {
+                  "encryption": "none",
+                  "flow": "",
+                  "id": "60cf8a64-4ada-4c4b-9007-6b6dc4be81bb"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "xhttp",
+          "realitySettings": {
+            "fingerprint": "firefox",
+            "publicKey": "IFSlI-u41LcW3BQU3DZNEFD3MU6lw4mGmgyJbTkZBk0",
+            "serverName": "media-cache.duckheartbit.casa",
+            "shortId": "1ca15654fb2b288f"
+          },
+          "security": "reality",
+          "xhttpSettings": {
+            "extra": {
+              "noGRPCHeader": false,
+              "xmux": {
+                "cMaxReuseTimes": "64-128",
+                "hKeepAlivePeriod": 0,
+                "hMaxRequestTimes": "600-900",
+                "hMaxReusableSecs": "1800-3000",
+                "maxConcurrency": "8-16",
+                "maxConnections": 0
+              },
+              "xPaddingBytes": "100-1000"
+            },
+            "host": "",
+            "mode": "auto",
+            "path": "/"
+          }
+        },
+        "tag": "fr-balance-5"
+      },
+      {
+        "protocol": "freedom",
+        "tag": "direct"
+      },
+      {
+        "protocol": "blackhole",
+        "tag": "block"
+      }
+    ],
+    "remarks": "🇫🇷 KrabirVPN | FR | Flash",
+    "routing": {
+      "balancers": [
+        {
+          "selector": [
+            "fr-balance"
+          ],
+          "strategy": {
+            "settings": {
+              "expected": 1,
+              "tolerance": 0.5
+            },
+            "type": "leastLoad"
+          },
+          "tag": "FR_Auto"
+        }
+      ],
+      "domainMatcher": "hybrid",
+      "domainStrategy": "IPIfNonMatch",
+      "rules": [
+        {
+          "outboundTag": "block",
+          "protocol": [
+            "bittorrent"
+          ],
+          "type": "field"
+        },
+        {
+          "ip": [
+            "geoip:private"
+          ],
+          "outboundTag": "direct",
+          "type": "field"
+        },
+        {
+          "balancerTag": "FR_Auto",
+          "network": "tcp,udp",
+          "type": "field"
+        }
+      ]
+    }
   }
 ]
