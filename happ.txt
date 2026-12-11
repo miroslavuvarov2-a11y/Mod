@@ -1316,7 +1316,7 @@
       "dnsLog": true,
       "loglevel": "Warning"
     },
-    "remarks": "KrabirFree | KZ | Games",
+    "remarks": "🇰🇿 KrabirFree | KZ | Games",
     "routing": {
       "rules": [
         {
